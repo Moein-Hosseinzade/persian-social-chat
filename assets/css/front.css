@@ -1,0 +1,272 @@
+/* Persian Social Chat - Frontend Styles */
+:root {
+  --wpscb-button-size: 56px;
+  --wpscb-button-icon-size: 24px;
+  --wpscb-button-color: #0284c7;
+  --wpscb-button-text-color: #ffffff;
+  --wpscb-popup-width: 340px;
+  --wpscb-popup-bg: #ffffff;
+  --wpscb-popup-header-start: #0284c7;
+  --wpscb-popup-header-end: #0369a1;
+  --wpscb-popup-text: #1e293b;
+  --wpscb-popup-label: #64748b;
+  --wpscb-popup-header-text: #ffffff;
+  --wpscb-contact-bg: #f8fafc;
+  --wpscb-contact-hover: #f1f5f9;
+}
+
+#wpscb-widget-root {
+  position: fixed !important;
+  bottom: 24px !important;
+  z-index: 9999999 !important;
+  direction: rtl !important;
+  text-align: right !important;
+  font-family: inherit, Vazirmatn, Shabnam, IRANSans, Tahoma, sans-serif !important;
+  box-sizing: border-box !important;
+}
+#wpscb-widget-root * {
+  box-sizing: border-box;
+}
+#wpscb-widget-root.wpscb-right { right: 24px !important; left: auto !important; }
+#wpscb-widget-root.wpscb-left { left: 24px !important; right: auto !important; direction: ltr !important; text-align: left !important; }
+
+.wpscb-fab {
+  width: var(--wpscb-button-size) !important;
+  height: var(--wpscb-button-size) !important;
+  min-width: var(--wpscb-button-size) !important;
+  min-height: var(--wpscb-button-size) !important;
+  border-radius: var(--wpscb-button-border-radius, 16px) !important;
+  background: var(--wpscb-button-color) !important;
+  background-color: var(--wpscb-button-color) !important;
+  color: var(--wpscb-button-text-color) !important;
+  fill: var(--wpscb-button-text-color) !important;
+  border: none !important;
+  outline: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  cursor: pointer !important;
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.4), 0 2px 6px rgba(0,0,0,0.12) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  font-weight: 600 !important;
+  font-family: inherit !important;
+  overflow: hidden !important;
+  line-height: 1 !important;
+  box-sizing: border-box !important;
+}
+.wpscb-fab svg {
+  width: var(--wpscb-button-icon-size) !important;
+  height: var(--wpscb-button-icon-size) !important;
+  max-width: var(--wpscb-button-icon-size) !important;
+  max-height: var(--wpscb-button-icon-size) !important;
+  display: block !important;
+  fill: currentColor !important;
+}
+.wpscb-fab:hover {
+  transform: scale(1.06);
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.5), 0 4px 10px rgba(0,0,0,0.18);
+}
+.wpscb-fab:active {
+  transform: scale(0.96);
+}
+
+.wpscb-popup {
+  position: absolute;
+  bottom: calc(var(--wpscb-button-size) + 14px);
+  right: 0;
+  width: var(--wpscb-popup-width);
+  max-height: 500px;
+  background: var(--wpscb-popup-bg);
+  border-radius: 20px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.16), 0 4px 12px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: wpscbFadeUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#wpscb-widget-root.wpscb-left .wpscb-popup {
+  right: auto;
+  left: 0;
+}
+
+@keyframes wpscbFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.wpscb-popup-header {
+  padding: 16px 20px;
+  background: linear-gradient(135deg, var(--wpscb-popup-header-start), var(--wpscb-popup-header-end));
+  color: var(--wpscb-popup-header-text, #ffffff);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 15px;
+}
+.wpscb-popup-close {
+  background: none;
+  border: none;
+  color: var(--wpscb-popup-header-text, #ffffff);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px 8px;
+  opacity: 0.85;
+  transition: opacity 0.15s;
+  line-height: 1;
+}
+.wpscb-popup-close:hover {
+  opacity: 1;
+}
+
+.wpscb-popup-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wpscb-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--wpscb-contact-bg, #f8fafc);
+  border-radius: 14px;
+  text-decoration: none;
+  color: var(--wpscb-popup-text);
+  transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+.wpscb-contact-item:hover {
+  background: var(--wpscb-contact-hover, #f1f5f9);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.wpscb-contact-avatar,
+.wpscb-contact-avatar-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.wpscb-contact-avatar-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e2e8f0;
+}
+.wpscb-contact-avatar-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.wpscb-contact-info {
+  flex: 1;
+  min-width: 0;
+}
+.wpscb-contact-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--wpscb-popup-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wpscb-contact-time {
+  font-size: 11.5px;
+  color: var(--wpscb-popup-label);
+  margin-top: 3px;
+}
+
+/* Direct Icons mode (Speed Dial) */
+.wpscb-direct-icons {
+  position: absolute;
+  bottom: calc(var(--wpscb-button-size) + 14px);
+  right: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 10px;
+  z-index: 1;
+}
+#wpscb-widget-root.wpscb-left .wpscb-direct-icons {
+  right: auto;
+  left: 0;
+}
+.wpscb-direct-icons.wpscb-direct-hidden .wpscb-direct-icon {
+  opacity: 0;
+  transform: scale(0.3);
+  pointer-events: none;
+}
+.wpscb-direct-icon {
+  position: relative;
+  width: var(--wpscb-button-size);
+  height: var(--wpscb-button-size);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 1;
+  transform: scale(1);
+}
+.wpscb-direct-icon:hover {
+  transform: scale(1.15);
+}
+.wpscb-direct-icon svg {
+  width: var(--wpscb-button-size) !important;
+  height: var(--wpscb-button-size) !important;
+}
+
+/* Tooltips */
+.wpscb-direct-icon::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--wpscb-button-color);
+  color: var(--wpscb-button-text-color);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: 8px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 2;
+  font-family: inherit;
+}
+#wpscb-widget-root.wpscb-right .wpscb-direct-icon::after {
+  right: calc(100% + 12px);
+  left: auto;
+}
+#wpscb-widget-root.wpscb-left .wpscb-direct-icon::after {
+  left: calc(100% + 12px);
+  right: auto;
+}
+.wpscb-direct-icon:hover::after {
+  opacity: 1;
+}
+
+@media (max-width: 480px) {
+  .wpscb-popup {
+    width: calc(100vw - 32px);
+    max-width: var(--wpscb-popup-width);
+  }
+}
